@@ -6,13 +6,15 @@ import { SmsService } from 'src/services/sms.service';
 
 @Injectable()
 export class VerificationService {
-  constructor(private redisService: RedisService,
-              private smsService: SmsService
-
+  constructor(
+    private redisService: RedisService,
+    private smsService: SmsService
   ) {}
 
   private getMessage(otp: string){
-    return `Fixoo platformasidan ro'yxatdan o'tish uchun tasdiqlash kodi: ${otp}. Kodni hech kimga bermang!`
+    // return `Fixoo platformasidan ro'yxatdan o'tish uchun tasdiqlash kodi: ${otp}. Kodni hech kimga bermang!`;
+
+    return `Fixoo platformasidan ro'yxatdan o'tish uchun tasdiqlash kodi: ${otp}. Kodni hech kimga bermang!`;
   }
 
   async sendOtp(payload: SendOtpDto) {
